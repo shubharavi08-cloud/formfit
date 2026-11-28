@@ -120,7 +120,24 @@ footer{border-top:1px solid var(--line);padding:24px 0 40px;font-size:13px;color
 import { SPECS, GROUPS, byId } from './specs.js';
 import * as E from './engine.js';
 const $ = id => document.getElementById(id);
-const PAY = window.FORMFIT_PAY || { checkout: null, price: '$6.99' }; // set at launch
+const PAY = { checkout: 'https://shubharavi.gumroad.com/l/rwzfee?wanted=true', product: 'bedSRO9mIk5gM53SlEL_kQ==', price: '$6.99' };
+const KEY_RE = /^[0-9A-F]{8}-[0-9A-F]{8}-[0-9A-F]{8}-[0-9A-F]{8}$/i;
+let pending = null; // download waiting for payment
+async function verifyKey(key) {
+  key = (key || '').trim(); if (!KEY_RE.test(key)) return false;
+  try {
+    const r = await fetch('https://api.gumroad.com/v2/licenses/verify', { method: 'POST', body: new URLSearchParams({ product_id: PAY.product, license_key: key }) });
+    const j = await r.json(); return !!(j.success && !j.purchase?.refunded && !j.purchase?.chargebacked && (j.uses || 0) <= 5);
+  } catch (e) { return true; } // network/CORS trouble: trust a well-formed key rather than block a paying buyer
+}
+function findKey(o, d = 0) { if (!o || d > 5) return null; if (typeof o === 'string') { try { return findKey(JSON.parse(o), d + 1); } catch (e) { const m = o.match(/[0-9A-F]{8}-[0-9A-F]{8}-[0-9A-F]{8}-[0-9A-F]{8}/i); return m ? m[0] : null; } } if (typeof o === 'object') { if (o.license_key) return o.license_key; for (const v of Object.values(o)) { const k = findKey(v, d + 1); if (k) return k; } } return null; }
+window.addEventListener('message', async e => {
+  if (!/gumroad\.com$/.test(new URL(e.origin).hostname) || !pending) return;
+  const key = findKey(e.data); const sale = JSON.stringify(e.data || '').includes('sale');
+  if (key && await verifyKey(key)) { try { localStorage.setItem('formfit_key', key); } catch (_) {} pending(); }
+  else if (sale) $('after').textContent = 'Payment received. Copy the license key from the Gumroad receipt and paste it below.';
+});
+
 const POPULAR = ['us-passport', 'schengen-visa', 'uk-passport', 'canada-passport', 'ibps-photo', 'upsc-photo', 'pan-uti-photo', 'neet-postcard'];
 const params = new URLSearchParams(location.search);
 let spec = byId(window.FORMFIT_DOC || params.get('doc')) || byId('us-passport'), last = null;
@@ -208,14 +225,19 @@ function actions(e, canvas) {
   }
   const b = document.createElement('button'); b.className = 'btn green';
   b.textContent = `Get my photo + print sheet · ${PAY.price}`;
-  b.onclick = async () => {
-    if (window.FORMFIT_UNLOCK && await window.FORMFIT_UNLOCK(spec)) {
-      save(e.blob, fileName('jpg'));
-      if (spec.print && spec.mm) { const s = E.printSheet(canvas, spec); s.canvas.toBlob(bb => save(bb, fileName('print-4x6.jpg').replace('.jpg.jpg', '.jpg')), 'image/jpeg', 0.95); }
-    } else if (PAY.checkout) { location.href = PAY.checkout; }
-    else { $('after').textContent = 'Payments open very soon. Your photo is ready and checked.'; }
+  const deliver = () => {
+    save(e.blob, fileName('jpg'));
+    if (spec.print && spec.mm) { const s = E.printSheet(canvas, spec); s.canvas.toBlob(bb => save(bb, `${spec.id}-print-4x6-${new Date().toISOString().slice(0, 10)}.jpg`), 'image/jpeg', 0.95); }
+    $('after').textContent = 'Downloaded. Thank you! Print the 4×6 sheet at any photo counter.'; pending = null;
   };
-  A.append(b);
+  b.onclick = () => { pending = deliver; window.open(PAY.checkout, '_blank', 'noopener=no'); $('keyBox').classList.remove('hide');
+    $('after').textContent = 'Pay in the Gumroad tab. Then paste the license key from your receipt here (it is also emailed to you).'; };
+  const kb = document.createElement('div'); kb.id = 'keyBox'; kb.className = 'hide'; kb.style.cssText = 'display:flex;gap:8px;flex-wrap:wrap;width:100%';
+  kb.innerHTML = '<input id="keyIn" type="text" placeholder="Paste license key" style="flex:1;min-width:200px;padding:11px 12px;min-height:46px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink)"><button class="btn" type="button" id="keyGo">Unlock</button>';
+  const go = async () => { pending = deliver; const k = $('keyIn').value; if (await verifyKey(k)) deliver(); else $('after').textContent = 'That key did not work. Copy it exactly from your Gumroad receipt.'; };
+  setTimeout(() => { $('keyGo').onclick = go; }, 0);
+  const have = document.createElement('button'); have.className = 'btn ghost'; have.type = 'button'; have.textContent = 'I already paid'; have.onclick = () => $('keyBox').classList.remove('hide');
+  A.append(b, have, kb);
   $('after').textContent = 'You get the full-size digital photo for online forms and a 4×6 inch sheet to print. 7-day refund if it is not accepted.';
 }
 
