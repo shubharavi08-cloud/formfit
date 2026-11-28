@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<base href="../../"><title>Bank exam signature maker — exact size &amp; KB, checked | FormFit</title><link rel="canonical" href="https://shubharavi08-cloud.github.io/formfit/photo/ibps-sign/">
+<meta name="description" content="Make your Bank exam signature from a phone photo: 140×60 pixels, 10–20 KB, white background. Every rule checked on your own device. Free.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: calm, exact, reassuring — like a good passport office clerk who is on your side
+   IDEA: the photo is checked like an official stamp: every rule gets a green tick before you pay
+   PICTURE: the user's own finished photo, large, beside a column of ticks
+   COLOUR and TYPE: paper white, ink navy, pass-green ticks, one warm accent; Fraunces headline, Inter text
+   LAYOUT: one task page — choose document, add photo, see result + ticks, download */
+:root{color-scheme:light dark;--bg:#fbfaf7;--card:#fff;--ink:#14213d;--muted:#5d6677;--line:#e3e1da;--pass:#1f8a4c;--warn:#b26a00;--bad:#c0392b;--acc:#2f5bea;--accInk:#fff}
+@media(prefers-color-scheme:dark){:root{--bg:#10141f;--card:#171c2a;--ink:#eef1f7;--muted:#a3abbd;--line:#2a3144;--pass:#3fbf75;--warn:#f0a23a;--bad:#ff6b5b;--acc:#6f8dff;--accInk:#0b1020}}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif}
+h1,h2{font-family:Fraunces,Georgia,serif;font-weight:600;line-height:1.1;text-wrap:balance;margin:0 0 .35em}
+h1{font-size:clamp(30px,4.6vw,48px)}h2{font-size:clamp(22px,2.6vw,28px)}
+.wrap{max-width:1080px;margin:0 auto;padding:0 max(4vw,16px)}
+header{display:flex;justify-content:space-between;align-items:center;padding:16px 0}
+.logo{font:700 20px Inter;color:var(--ink);text-decoration:none;display:flex;gap:8px;align-items:center}
+.logo i{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:8px;background:var(--pass);color:#fff;font-style:normal;font-size:16px}
+.priv{font-size:14px;color:var(--muted)}
+.hero{padding:10px 0 18px}.lede{color:var(--muted);font-size:18px;max-width:40em;margin:0}
+.steps{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:20px;align-items:start;padding-bottom:40px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px}
+.step{font-size:13px;font-weight:600;color:var(--muted);letter-spacing:.04em;text-transform:uppercase;margin-bottom:6px}
+input,select,button{font:inherit}
+input[type=search],input[type=text],input[type=date]{width:100%;padding:11px 12px;min-height:46px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.chip{border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:999px;padding:8px 12px;min-height:40px;cursor:pointer;font-size:14px}
+.chip.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.list{max-height:260px;overflow:auto;border:1px solid var(--line);border-radius:10px;margin-top:8px}
+.list button{display:flex;justify-content:space-between;gap:8px;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid var(--line);padding:10px 12px;min-height:44px;color:var(--ink);cursor:pointer}
+.list button:hover{background:var(--bg)}.list small{color:var(--muted)}
+.list h4{margin:0;padding:8px 12px;font-size:12px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);background:var(--bg)}
+.chosen{margin-top:12px;padding:12px;border-radius:10px;background:var(--bg);font-size:14px}
+.chosen b{display:block;font-size:16px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:12px;padding:12px 18px;min-height:48px;font-weight:600;cursor:pointer;background:var(--acc);color:var(--accInk);text-decoration:none}
+.btn.green{background:var(--pass);color:#fff}.btn.ghost{background:none;border:1px solid var(--line);color:var(--ink)}
+.btn[disabled]{opacity:.5;cursor:not-allowed}
+.drop{border:2px dashed var(--line);border-radius:14px;padding:22px;text-align:center;display:grid;gap:10px}
+.tips{font-size:14px;color:var(--muted);margin:8px 0 0;padding-left:18px;text-align:left;justify-self:center}
+.result{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:18px;align-items:start}
+.preview{background:repeating-conic-gradient(var(--line) 0 25%,transparent 0 50%) 50%/16px 16px;border-radius:12px;padding:12px;display:grid;place-items:center}
+.preview img{max-width:100%;max-height:340px;box-shadow:0 6px 24px rgba(0,0,0,.18);user-select:none;-webkit-user-drag:none;pointer-events:none}
+.checks{list-style:none;margin:0;padding:0;display:grid;gap:6px;font-size:14px}
+.checks li{display:flex;gap:8px;align-items:flex-start}
+.checks li::before{content:"✓";flex:0 0 22px;height:22px;border-radius:50%;display:grid;place-items:center;background:var(--pass);color:#fff;font-size:13px;font-weight:700}
+.checks li.warn::before{content:"!";background:var(--warn)}.checks li.bad::before{content:"✕";background:var(--bad)}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:14px}
+.price{font-size:14px;color:var(--muted)}
+.note{font-size:13px;color:var(--muted)}
+.status{font-size:14px;color:var(--muted);min-height:1.5em}
+.hide{display:none!important}
+.banner{background:#fff4d6;color:#5a4100;border-radius:10px;padding:10px 12px;font-size:14px;margin:0 0 12px}
+.how{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;padding:30px 0}
+.how h3{margin:0 0 4px;font-size:17px}.how p{margin:0;color:var(--muted);font-size:15px}
+footer{border-top:1px solid var(--line);padding:24px 0 40px;font-size:13px;color:var(--muted)}
+@media(max-width:480px){.priv{display:none}}
+@media(max-width:820px){.steps,.result{grid-template-columns:minmax(0,1fr)}.how{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header><a class="logo" href="./"><i>✓</i>FormFit</a><span class="priv">🔒 Your photo never leaves your phone</span></header>
+<section class="hero">
+  <h1 id="h1">Bank exam signature: exact size and KB, free.</h1>
+  <p class="lede" id="lede">Take a selfie against any wall. We set the exact size, white background, head position and file size, then check every rule before you download.</p>
+</section>
+<div id="inapp" class="banner hide">You opened this inside another app. For the camera and downloads to work, tap ⋮ or ··· and choose “Open in browser”.</div>
+<section class="steps">
+  <div class="card">
+    <div class="step">Step 1 · Your document</div>
+    <input id="q" type="search" placeholder="Search: US passport, Schengen, IBPS, PAN…" aria-label="Search documents">
+    <div class="chips" id="chips"></div>
+    <div class="list hide" id="list" role="listbox"></div>
+    <div class="chosen" id="chosen"></div>
+  </div>
+  <div class="card">
+    <div class="step" id="s2">Step 2 · Your photo</div>
+    <div class="drop" id="drop">
+      <label class="btn" for="cam">📷 Take a photo</label>
+      <label class="btn ghost" for="file">Choose from gallery</label>
+      <input id="cam" class="hide" type="file" accept="image/*" capture="user">
+      <input id="file" class="hide" type="file" accept="image/*">
+      <ul class="tips" id="tips"></ul>
+    </div>
+    <div id="stampBox" class="hide" style="margin-top:12px;display:grid;gap:8px">
+      <label class="note">Name to print under the photo<input id="sName" type="text" maxlength="40" placeholder="Your full name"></label>
+      <label class="note">Date the photo was taken<input id="sDate" type="date"></label>
+    </div>
+    <p class="status" id="status"></p>
+    <div id="result" class="result hide">
+      <div class="preview"><img id="prev" alt="Your finished photo"></div>
+      <div>
+        <ul class="checks" id="checks"></ul>
+        <div class="row" id="actions"></div>
+        <p class="note" id="after"></p>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="wrap" style="padding:10px 0 30px"><h2>Bank exam signature: the rules</h2>
+<table style="border-collapse:collapse;font-size:15px"><tr><th>Size</th><td>140×60 pixels</td></tr><tr><th>File size</th><td>10–20 KB</td></tr><tr><th>Format</th><td>JPG / JPEG</td></tr></table>
+<h2 style="margin-top:24px">Questions</h2><details style="border-bottom:1px solid var(--line);padding:10px 0"><summary style="font-weight:600;cursor:pointer">What size is the bank exam signature?</summary><p>140×60 pixels, saved as JPG at 10–20 KB.</p></details><details style="border-bottom:1px solid var(--line);padding:10px 0"><summary style="font-weight:600;cursor:pointer">Is my photo uploaded anywhere?</summary><p>No. FormFit runs entirely in your browser. Your photo never leaves your phone or computer.</p></details><details style="border-bottom:1px solid var(--line);padding:10px 0"><summary style="font-weight:600;cursor:pointer">What if it gets rejected?</summary><p>Take a new photo in even daylight against a plain wall and run it again. It is free.</p></details><details style="border-bottom:1px solid var(--line);padding:10px 0"><summary style="font-weight:600;cursor:pointer">How do I make the signature?</summary><p>Use plain white paper and a black pen, photograph it from straight above in daylight, and add the photo here. We clean the paper, crop and size it.</p></details>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What size is the bank exam signature?", "acceptedAnswer": {"@type": "Answer", "text": "140\u00d760 pixels, saved as JPG at 10\u201320 KB."}}, {"@type": "Question", "name": "Is my photo uploaded anywhere?", "acceptedAnswer": {"@type": "Answer", "text": "No. FormFit runs entirely in your browser. Your photo never leaves your phone or computer."}}, {"@type": "Question", "name": "What if it gets rejected?", "acceptedAnswer": {"@type": "Answer", "text": "Take a new photo in even daylight against a plain wall and run it again. It is free."}}, {"@type": "Question", "name": "How do I make the signature?", "acceptedAnswer": {"@type": "Answer", "text": "Use plain white paper and a black pen, photograph it from straight above in daylight, and add the photo here. We clean the paper, crop and size it."}}]}</script></section>
+<section class="how">
+  <div><h3>Every rule, checked</h3><p>Head size, eye line, background, straight face, open eyes, file size in KB and pixel size. You see a tick for each before you download.</p></div>
+  <div><h3>Private by design</h3><p>The whole job runs on your own device. Your face is never uploaded to us or anyone else.</p></div>
+  <div><h3>Print at home or at any shop</h3><p>Passport photos come with a 4×6 inch sheet you can print for a few rupees or cents at any photo counter.</p></div>
+</section>
+<footer>
+  FormFit makes photos to the published rules of each document. Final acceptance is always decided by the issuing office. Rules checked 28 Nov 2026.
+  Paid photos: 7-day no-questions refund. Built with MediaPipe (Apache-2.0).
+</footer>
+</div>
+
+<script>window.FORMFIT_DOC="ibps-sign"</script>
+<script type="module">
+import { SPECS, GROUPS, byId } from './specs.js';
+import * as E from './engine.js';
+const $ = id => document.getElementById(id);
+const PAY = window.FORMFIT_PAY || { checkout: null, price: '$6.99' }; // set at launch
+const POPULAR = ['us-passport', 'schengen-visa', 'uk-passport', 'canada-passport', 'ibps-photo', 'upsc-photo', 'pan-uti-photo', 'neet-postcard'];
+const params = new URLSearchParams(location.search);
+let spec = byId(window.FORMFIT_DOC || params.get('doc')) || byId('us-passport'), last = null;
+
+if (/FBAN|FBAV|Instagram|Line\/|; wv\)|YouTube|WhatsApp/i.test(navigator.userAgent)) $('inapp').classList.remove('hide');
+
+const kindLabel = s => ({ sign: 'Signature', thumb: 'Thumb impression', decl: 'Declaration' }[s.kind] || 'Photo');
+const sizeText = s => `${s.out[0]}×${s.out[1]} px` + (s.mm ? ` · ${s.mm[0]}×${s.mm[1]} mm` : '') + (s.kb[1] ? ` · ${s.kb[0] ? s.kb[0] + '–' : 'up to '}${s.kb[1]} KB` : '');
+const paid = s => GROUPS.find(g => g.id === s.group).paid;
+
+function renderChips() {
+  $('chips').innerHTML = POPULAR.map(id => { const s = byId(id); return `<button type="button" class="chip${s === spec ? ' on' : ''}" data-id="${id}">${s.name.replace(' photo', '')}</button>`; }).join('');
+}
+function renderList(q) {
+  const t = q.trim().toLowerCase(); const L = $('list');
+  if (!t) { L.classList.add('hide'); return; }
+  const hits = SPECS.filter(s => (s.name + ' ' + (s.country || '') + ' ' + (s.exam || '')).toLowerCase().includes(t));
+  L.innerHTML = GROUPS.map(g => { const h = hits.filter(s => s.group === g.id); return h.length ? `<h4>${g.name}</h4>` + h.map(s => `<button type="button" data-id="${s.id}"><span>${s.name}<br><small>${s.exam || s.country}</small></span><small>${kindLabel(s)}</small></button>`).join('') : ''; }).join('') || '<h4>No match yet — try “passport” or an exam name</h4>';
+  L.classList.remove('hide');
+}
+function choose(id) {
+  spec = byId(id); $('q').value = ''; $('list').classList.add('hide'); renderChips(); renderChosen();
+  if (!window.FORMFIT_DOC) history.replaceState(null, '', '?doc=' + id); if (last) run(last);
+}
+function renderChosen() {
+  const s = spec;
+  $('chosen').innerHTML = `<b>${s.name}</b>${s.exam || s.country} · ${sizeText(s)}<br>${paid(s) ? `Photo + printable 4×6 sheet: <b style="display:inline">${PAY.price}</b>` : '<b style="display:inline;color:var(--pass)">Free</b>'}`;
+  const photo = !s.kind;
+  $('s2').textContent = 'Step 2 · ' + (photo ? 'Your photo' : `Your ${kindLabel(s).toLowerCase()}`);
+  $('tips').innerHTML = (photo ? ['Stand about an arm’s length from a plain wall', 'Face a window or lamp so the light is even', 'Neutral face, eyes open, no glasses', 'Any background is fine; we make it white']
+    : s.kind === 'thumb' ? ['Press your left thumb on an ink pad, then on white paper', 'Take the photo from straight above in daylight']
+    : ['Write on plain white paper with a black pen', 'Take the photo from straight above in daylight', 'Shadows and grey paper are cleaned automatically']).map(t => `<li>${t}</li>`).join('');
+  document.querySelector('label[for=cam]').textContent = photo ? '📷 Take a photo' : '📷 Photograph the paper';
+  document.getElementById('cam').setAttribute('capture', photo ? 'user' : 'environment');
+  $('stampBox').classList.toggle('hide', !s.stamp);
+  if (s.stamp && !$('sDate').value) $('sDate').valueAsDate = new Date();
+  $('h1').textContent = paid(s) ? `${s.name} from a selfie, checked against every rule.` : `${s.name}: exact size and KB, free.`;
+}
+
+async function run(file) {
+  last = file; $('result').classList.add('hide');
+  $('status').textContent = 'Working… (the first time takes a few seconds to load)';
+  try {
+    if (!spec.kind) await E.loadModels(t => $('status').textContent = t);
+    const src = await E.loadImage(file);
+    let out, checks = [];
+    if (spec.kind) {
+      const r = E.cleanScan(src, spec);
+      if (!r) { $('status').textContent = 'No writing found. Use a darker pen and brighter light.'; return; }
+      out = r.canvas; checks = r.check.map(c => ({ cls: '', text: c.text }));
+    } else {
+      const a = E.analyse(src);
+      if (!a.ok) { $('status').innerHTML = ''; showChecks(a.problems.map(t => ({ cls: 'bad', text: t }))); $('prev').removeAttribute('src'); $('actions').innerHTML = '<label class="btn" for="cam">Retake photo</label>'; $('result').classList.remove('hide'); return; }
+      const stamp = spec.stamp && $('sName').value.trim() ? { name: $('sName').value.trim(), date: fmtDate($('sDate').value) } : null;
+      const r = E.compose(a, spec, { stamp });
+      out = r.canvas;
+      checks = r.check.map(c => ({ cls: c.ok ? '' : 'bad', text: c.text }))
+        .concat([{ cls: '', text: 'Face straight, eyes open, mouth closed' }, { cls: '', text: 'Background replaced with ' + (spec.bg === '#ffffff' ? 'plain white' : 'plain light grey') }])
+        .concat(a.warnings.map(t => ({ cls: 'warn', text: t })));
+      if (spec.stamp === 'required' && !stamp) checks.push({ cls: 'warn', text: 'This exam wants your name and date under the photo. Type them above.' });
+    }
+    const e = await E.exportJpeg(out, spec);
+    checks.push({ cls: e.inRange ? '' : 'bad', text: `File size ${e.kb.toFixed(1)} KB` + (spec.kb[1] ? ` (rule ${spec.kb[0] ? spec.kb[0] + '–' : 'up to '}${spec.kb[1]} KB)` : '') });
+    checks.push({ cls: '', text: `Exactly ${out.width}×${out.height} pixels, JPG, ${spec.dpi || 300} DPI` });
+    showChecks(checks); $('status').textContent = '';
+    const url = URL.createObjectURL(e.blob); $('prev').src = paid(spec) ? lowRes(out) : url;
+    actions(e, out); $('result').classList.remove('hide');
+  } catch (err) { console.error(err); $('status').textContent = 'Something went wrong on this device. Try another photo or open in Chrome or Safari.'; }
+}
+const fmtDate = v => v ? v.split('-').reverse().join('.') : '';
+function lowRes(c) { const k = 260 / Math.max(c.width, c.height); const t = document.createElement('canvas'); t.width = c.width * k; t.height = c.height * k; t.getContext('2d').drawImage(c, 0, 0, t.width, t.height); return t.toDataURL('image/jpeg', 0.7); }
+function showChecks(list) { $('checks').innerHTML = list.map(c => `<li class="${c.cls}">${c.text}</li>`).join(''); }
+function fileName(ext) { return `${spec.id}-${new Date().toISOString().slice(0, 10)}.${ext}`; }
+function save(blob, name) { const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name; document.body.append(a); a.click(); setTimeout(() => a.remove(), 1000); }
+
+function actions(e, canvas) {
+  const A = $('actions'); A.innerHTML = '';
+  const bad = !e.inRange;
+  if (!paid(spec)) {
+    const b = document.createElement('button'); b.className = 'btn green'; b.textContent = `Download ${kindLabel(spec).toLowerCase()} (${e.kb.toFixed(0)} KB)`; b.disabled = bad; b.onclick = () => save(e.blob, fileName('jpg')); A.append(b);
+    $('after').textContent = 'Free. Need a passport or visa photo too? Choose it in step 1.';
+    return;
+  }
+  const b = document.createElement('button'); b.className = 'btn green';
+  b.textContent = `Get my photo + print sheet · ${PAY.price}`;
+  b.onclick = async () => {
+    if (window.FORMFIT_UNLOCK && await window.FORMFIT_UNLOCK(spec)) {
+      save(e.blob, fileName('jpg'));
+      if (spec.print && spec.mm) { const s = E.printSheet(canvas, spec); s.canvas.toBlob(bb => save(bb, fileName('print-4x6.jpg').replace('.jpg.jpg', '.jpg')), 'image/jpeg', 0.95); }
+    } else if (PAY.checkout) { location.href = PAY.checkout; }
+    else { $('after').textContent = 'Payments open very soon. Your photo is ready and checked.'; }
+  };
+  A.append(b);
+  $('after').textContent = 'You get the full-size digital photo for online forms and a 4×6 inch sheet to print. 7-day refund if it is not accepted.';
+}
+
+$('q').addEventListener('input', e => renderList(e.target.value));
+$('list').addEventListener('click', e => { const b = e.target.closest('button[data-id]'); if (b) choose(b.dataset.id); });
+$('chips').addEventListener('click', e => { const b = e.target.closest('button[data-id]'); if (b) choose(b.dataset.id); });
+for (const id of ['cam', 'file']) $(id).addEventListener('change', e => { const f = e.target.files[0]; if (f) run(f); e.target.value = ''; });
+for (const id of ['sName', 'sDate']) $(id).addEventListener('change', () => last && run(last));
+renderChips(); renderChosen();
+if (!spec.kind) E.loadModels(() => {}).catch(() => {}); // warm up in the background
+</script>
+</body>
+</html>

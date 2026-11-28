@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://shubharavi08-cloud.github.io/formfit/sitemap.xml
