@@ -129,7 +129,9 @@ if (/FBAN|FBAV|Instagram|Line\/|; wv\)|YouTube|WhatsApp/i.test(navigator.userAge
 
 const kindLabel = s => ({ sign: 'Signature', thumb: 'Thumb impression', decl: 'Declaration' }[s.kind] || 'Photo');
 const sizeText = s => `${s.out[0]}×${s.out[1]} px` + (s.mm ? ` · ${s.mm[0]}×${s.mm[1]} mm` : '') + (s.kb[1] ? ` · ${s.kb[0] ? s.kb[0] + '–' : 'up to '}${s.kb[1]} KB` : '');
-const paid = s => GROUPS.find(g => g.id === s.group).paid;
+const TZ = (Intl.DateTimeFormat().resolvedOptions().timeZone || '');
+const IN_INDIA = /Asia\/(Kolkata|Calcutta)/.test(TZ); // visitors in India: everything free
+const paid = s => GROUPS.find(g => g.id === s.group).paid && !IN_INDIA;
 
 function renderChips() {
   $('chips').innerHTML = POPULAR.map(id => { const s = byId(id); return `<button type="button" class="chip${s === spec ? ' on' : ''}" data-id="${id}">${s.name.replace(' photo', '')}</button>`; }).join('');
