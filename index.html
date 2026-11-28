@@ -128,7 +128,7 @@ async function verifyKey(key) {
   try {
     const r = await fetch('https://api.gumroad.com/v2/licenses/verify', { method: 'POST', body: new URLSearchParams({ product_id: PAY.product, license_key: key }) });
     const j = await r.json(); return !!(j.success && !j.purchase?.refunded && !j.purchase?.chargebacked && (j.uses || 0) <= 5);
-  } catch (e) { return true; } // network/CORS trouble: trust a well-formed key rather than block a paying buyer
+  } catch (e) { return false; }
 }
 function findKey(o, d = 0) { if (!o || d > 5) return null; if (typeof o === 'string') { try { return findKey(JSON.parse(o), d + 1); } catch (e) { const m = o.match(/[0-9A-F]{8}-[0-9A-F]{8}-[0-9A-F]{8}-[0-9A-F]{8}/i); return m ? m[0] : null; } } if (typeof o === 'object') { if (o.license_key) return o.license_key; for (const v of Object.values(o)) { const k = findKey(v, d + 1); if (k) return k; } } return null; }
 window.addEventListener('message', async e => {
