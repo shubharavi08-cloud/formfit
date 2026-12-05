@@ -1,4 +1,4 @@
-// Document photo specifications. Checked 28 Nov 2026 against official notices or
+// Document photo specifications. Rechecked 5 Dec 2026 (travel.state.gov, gov.uk, canada.ca, passports.gov.au). Checked 28 Nov 2026 against official notices or
 // widely agreed exam-portal guides. "kind": photo | sign | thumb | decl.
 // Sizes: out = [w,h] pixels. head = [min,max] crown-to-chin as a share of photo height.
 // eye = [min,max] eye line height from the BOTTOM as a share of height (US style).
@@ -12,13 +12,15 @@ const ICAO = { head: [0.711, 0.8], bg: '#f2f2f2' }; // 35x45 mm, 32-36 mm head
 
 export const SPECS = [
   // ---------- Passports & visas (paid) ----------
-  { id: 'us-passport', group: 'passport', country: 'United States', name: 'US passport photo', mm: [51, 51], out: [600, 600], dpi: 300, head: [0.5, 0.69], eye: [0.56, 0.69], kb: [0, 240], bg: '#ffffff', print: true },
+  { id: 'us-passport', group: 'passport', country: 'United States', name: 'US passport photo', mm: [51, 51], out: [1200, 1200], dpi: 600, head: [0.5, 0.69], eye: [0.56, 0.69], kb: [54, 10000], bg: '#ffffff', print: true },
   { id: 'us-visa', group: 'passport', country: 'United States', name: 'US visa photo (DS-160)', mm: [51, 51], out: [600, 600], dpi: 300, head: [0.5, 0.69], eye: [0.56, 0.69], kb: [0, 240], bg: '#ffffff', print: true },
   { id: 'dv-lottery', group: 'passport', country: 'United States', name: 'Green card lottery (DV) photo', mm: [51, 51], out: [600, 600], dpi: 300, head: [0.5, 0.69], eye: [0.56, 0.69], kb: [0, 240], bg: '#ffffff', print: false },
   { id: 'schengen-visa', group: 'passport', country: 'Schengen area', name: 'Schengen visa photo', mm: [35, 45], out: [827, 1063], dpi: 600, ...ICAO, kb: [0, 2000], print: true },
   { id: 'uk-passport', group: 'passport', country: 'United Kingdom', name: 'UK passport photo', mm: [35, 45], out: [900, 1200], dpi: 600, head: [0.644, 0.756], bg: '#eeeeee', kb: [50, 10000], print: true },
-  { id: 'canada-passport', group: 'passport', country: 'Canada', name: 'Canada passport photo', mm: [50, 70], out: [1181, 1654], dpi: 600, head: [0.443, 0.514], bg: '#ffffff', kb: [0, 4000], print: true },
-  { id: 'australia-passport', group: 'passport', country: 'Australia', name: 'Australian passport photo', mm: [35, 45], out: [827, 1063], dpi: 600, head: [0.711, 0.8], bg: '#f2f2f2', kb: [0, 4000], print: true },
+
+  // Canada and Australia removed 5 Dec 2026: Canada requires photos taken by a commercial photographer
+  // with studio name/address/date on the back; Australia requires professionally printed dye-sublimation prints
+  // and advises against online photo services. A home-made photo cannot meet those rules.
 
   // ---------- Indian exams & forms (free) ----------
   { id: 'ibps-photo', group: 'india-exam', exam: 'IBPS / SBI / RBI bank exams', name: 'Bank exam photo', out: [200, 230], dpi: 200, head: [0.6, 0.75], kb: [20, 50], bg: '#ffffff' },
@@ -40,4 +42,6 @@ export const SPECS = [
   { id: 'pan-sign', group: 'india-exam', exam: 'PAN card', kind: 'sign', name: 'PAN signature', out: [400, 200], dpi: 300, kb: [0, 30] },
 ];
 
-export const byId = id => SPECS.find(s => s.id === id);
+// Old page links to removed documents fall back to a still-offered one, so no page breaks.
+const MOVED = { 'canada-passport': 'us-visa', 'australia-passport': 'dv-lottery' };
+export const byId = id => SPECS.find(s => s.id === id) || (MOVED[id] ? SPECS.find(s => s.id === MOVED[id]) : undefined);
